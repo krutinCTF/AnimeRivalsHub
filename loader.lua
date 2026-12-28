@@ -2,21 +2,28 @@ local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local LP = Players.LocalPlayer
 
-local function loadLocal(name)
+local BASE = "https://raw.githubusercontent.com/krutinCTF/AnimeRivalsHub/main/"
+
+local function loadRemote(name)
     local ok, res = pcall(function()
-        return loadstring(readfile("rivals/" .. name))()
+        return loadstring(game:HttpGet(BASE .. name))()
     end)
     if not ok then
-        warn("[AnimeRivals] Ошибка загрузки " .. name .. ": " .. tostring(res))
+        warn("[AnimeRivals] Ошибка " .. name .. ": " .. tostring(res))
     end
     return res
 end
 
-local Config = loadLocal("config.lua")
-local ESP = loadLocal("esp.lua")
-local Aim = loadLocal("aim.lua")
-local Silent = loadLocal("silent.lua")
-local UI = loadLocal("ui.lua")
+local Config = loadRemote("config.lua")
+local ESP = loadRemote("esp.lua")
+local Aim = loadRemote("aim.lua")
+local Silent = loadRemote("silent.lua")
+local UI = loadRemote("ui.lua")
+
+if not Config or not ESP or not Aim or not Silent or not UI then
+    warn("[AnimeRivals] Не все модули загрузились — проверь консоль")
+    return
+end
 
 Aim.init(Config.Theme)
 
